@@ -1,11 +1,17 @@
 <script setup>
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 
-let joke = ref('');
+const joke = ref('');
 
-let res = await fetch("https://api.chucknorris.io/jokes/random");
-joke.value = await res.json();
+onMounted(async () => {
+    const response = await fetch('https://api.chucknorris.io/jokes/random');
+    if (!response.ok) {
+        throw new Error(`API request failed with status ${response.status}`);
+    }
+    const data = await response.json();
+    joke.value = data.value;
+});
 </script>
 <template>
-<h1>{{ joke.value }}</h1>
+    <h1>{{ joke }}</h1>
 </template>
