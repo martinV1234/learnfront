@@ -5,6 +5,7 @@ import ToDo from './pages/ToDo.vue';
 import Modals from './pages/Modals.vue';
 import Buttons from './pages/Buttons.vue';
 import Messages from './pages/Messages.vue';
+import WeatherForecast from './pages/WeatherForecast.vue';
 import ChuckNorris from './pages/ChuckNorris.vue';
 
 const routes = [
@@ -12,6 +13,7 @@ const routes = [
   { path: '/modals', component: Modals, name: 'Modals'},
   { path: '/buttons', component: Buttons, name: 'Buttons'},
   { path: '/messages', component: Messages, name: 'Messages'},
+  { path: '/ilm', component: WeatherForecast, name: 'Ilm'},
   { path: '/chuck', component: ChuckNorris, name: 'Chuck'}
 ];
 
