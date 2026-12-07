@@ -14,9 +14,9 @@ const routes = [
   { path: '/modals', component: Modals, name: 'Modals'},
   { path: '/buttons', component: Buttons, name: 'Buttons'},
   { path: '/messages', component: Messages, name: 'Messages'},
+  { path: '/chuck', component: ChuckNorris, name: 'Chuck Norris'},
+  { path: '/rickandmorty', component: RickAndMorty, name: 'Rick And Morty'},
   { path: '/ilm', component: WeatherForecast, name: 'Ilm'},
-  { path: '/chuck', component: ChuckNorris, name: 'Chuck'},
-  { path: '/rickandmorty', component: RickAndMorty, name: 'RickAndMorty'}
 ];
 
 export const router = createRouter({

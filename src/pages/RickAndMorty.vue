@@ -42,6 +42,8 @@ onMounted(() => getCharacters(firstPage));
     </div>
 
     <div class="columns is-multiline">
-        <CharacterCard v-for="character in characters" :key="character.id" :character="character" />
+        <div v-for="character in characters" :key="character.id" class="column is-half-tablet is-one-quarter-desktop">
+            <CharacterCard :character="character" />
+        </div>
     </div>
 </template>
