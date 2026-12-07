@@ -3,6 +3,14 @@ import axios from 'axios';
 import { onMounted, ref } from 'vue';
 import ForecastDayCard from '../components/ForecastDayCard.vue';
 
+const cities = {
+  Tallinn: { latitude: 59.44, longitude: 24.75 },
+  Tartu: { latitude: 58.38, longitude: 26.73 },
+  'Pärnu': { latitude: 58.39, longitude: 24.50 },
+  Narva: { latitude: 59.38, longitude: 28.19 },
+};
+
+const selectedCity = ref('Tallinn');
 const days = ref([]);
 const loading = ref(true);
 const error = ref('');
@@ -14,8 +22,7 @@ async function loadForecast() {
   try {
     const { data } = await axios.get('https://api.open-meteo.com/v1/forecast', {
       params: {
-        latitude: 59.44,
-        longitude: 24.75,
+        ...cities[selectedCity.value],
         daily: 'temperature_2m_max,temperature_2m_min,precipitation_probability_max',
         timezone: 'Europe/Tallinn',
         forecast_days: 5,
@@ -46,9 +53,21 @@ onMounted(loadForecast);
       <header class="hero is-info mb-5">
         <div class="hero-body">
           <h1 class="title">Ilmaprognoos</h1>
-          <p class="subtitle">Tallinna viie päeva prognoos</p>
+          <p class="subtitle">Viie päeva prognoos</p>
         </div>
       </header>
+
+      <div class="field mb-5">
+        <label class="label" for="forecast-city">Vali linn</label>
+        <div class="control">
+          <div class="select">
+            <select id="forecast-city" v-model="selectedCity" :disabled="loading" @change="loadForecast">
+              <option v-for="(_, city) in cities" :key="city" :value="city">{{ city }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
 
       <p v-if="loading" class="notification is-info is-light" role="status">
         Laadin ilmaprognoosi…
